@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://java.sun.com/xml/ns/javaee"
+         xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
+         version="2.5">
+
+  <!-- CORS 필터 -->
+  <filter>
+    <filter-name>CorsFilter</filter-name>
+    <filter-class>com.ssafy.filter.CorsFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>CorsFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+
+  <!-- 웰컴 파일 -->
+  <welcome-file-list>
+    <welcome-file>index.jsp</welcome-file>
+    <welcome-file>index.html</welcome-file>
+  </welcome-file-list>
+
+  <!-- 서블릿 및 매핑: 중복 없이, 경로 일관성 유지 -->
+  <servlet>
+    <servlet-name>TourApiServlet</servlet-name>
+    <servlet-class>com.ssafy.controller.TourApiServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>TourApiServlet</servlet-name>
+    <url-pattern>/tourapi</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>AttractionServlet</servlet-name>
+    <servlet-class>com.ssafy.controller.AttractionServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AttractionServlet</servlet-name>
+    <url-pattern>/attraction</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>AuthServlet</servlet-name>
+    <servlet-class>com.ssafy.controller.AuthServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AuthServlet</servlet-name>
+    <url-pattern>/auth</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>SearchServlet</servlet-name>
+    <servlet-class>com.ssafy.controller.SearchServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>SearchServlet</servlet-name>
+    <url-pattern>/search</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>ProfileServlet</servlet-name>
+    <servlet-class>com.ssafy.controller.ProfileServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>ProfileServlet</servlet-name>
+    <url-pattern>/profile</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>HotplaceServlet</servlet-name>
+    <servlet-class>com.ssafy.controller.HotplaceServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>HotplaceServlet</servlet-name>
+    <url-pattern>/hotplace</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>BoardServlet</servlet-name>
+    <servlet-class>com.ssafy.controller.BoardServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>BoardServlet</servlet-name>
+    <url-pattern>/board</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>LoginServlet</servlet-name>
+    <servlet-class>com.ssafy.controller.LoginServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>LoginServlet</servlet-name>
+    <url-pattern>/login</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>SignupServlet</servlet-name>
+    <servlet-class>com.ssafy.controller.SignupServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>SignupServlet</servlet-name>
+    <url-pattern>/signup</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>LogoutServlet</servlet-name>
+    <servlet-class>com.ssafy.controller.LogoutServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>LogoutServlet</servlet-name>
+    <url-pattern>/logout</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>FindPwServlet</servlet-name>
+    <servlet-class>com.ssafy.controller.FindPwServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>FindPwServlet</servlet-name>
+    <url-pattern>/findpw</url-pattern>
+  </servlet-mapping>
+
+  <!-- 여행계획 서블릿: 경로는 /tripplan (대소문자 주의) -->
+  <servlet>
+    <servlet-name>TripPlanServlet</servlet-name>
+    <servlet-class>com.ssafy.controller.TripPlanServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>TripPlanServlet</servlet-name>
+    <url-pattern>/tripplan</url-pattern>
+  </servlet-mapping>
+
+  <session-config>
+    <session-timeout>60</session-timeout>
+  </session-config>
+
+</web-app>
