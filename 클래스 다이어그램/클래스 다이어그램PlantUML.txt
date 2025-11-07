@@ -1,0 +1,218 @@
+링크(유스케이스 다이어그램 포함): https://app.creately.com/d/foso4lF1K3F/edit
+
+@startuml
+skinparam packageStyle rectangle
+
+package "Domain DTOs" {
+  class User {
+    -Long id
+    -String username
+    -String email
+    -String password
+    -String name
+    -String phone
+  }
+  class TripPlan {
+    -int id
+    -int userId
+    -String title
+    -Date startDate
+    -Date endDate
+    -Date createdAt
+    -List<TripPlanPlace> places
+  }
+  class TripPlanPlace {
+    -int id
+    -int tripPlanId
+    -int placeId
+    -int orderNum
+    -String memo
+    -String attractionTitle
+  }
+  class Attraction {
+    -int no
+    -int contentId
+    -String title
+    -int contentTypeId
+    -int areaCode
+    -int siGunGuCode
+    -String firstImage1
+    -String firstImage2
+    -int mapLevel
+    -double latitude
+    -double longitude
+    -String tel
+    -String addr1
+    -String addr2
+    -String homepage
+    -String overview
+  }
+  class BoardPost {
+    -int id
+    -int userId
+    -String title
+    -String content
+    -String password
+    -String postdate
+  }
+  class Hotplace {
+    -int id
+    -long userId
+    -String name
+    -String date
+    -String type
+    -String description
+    -String regdate
+  }
+}
+
+package "DAO" {
+  class UserDao {
+    +List<User> findAllUsers()
+    +Optional<User> findByEmail(String)
+    +Optional<User> findByUsername(String)
+    +boolean existsByUsername(String)
+    +boolean existsByEmail(String)
+    +User save(User)
+    +boolean updateUser(User)
+    +boolean deleteUser(String)
+    +void updatePassword(long, String)
+  }
+  interface TripPlanDao {
+    +int insertTripPlan(TripPlan)
+    +TripPlan selectTripPlan(int)
+    +List<TripPlan> selectTripPlansByUser(int)
+    +int deleteTripPlan(int)
+  }
+  class TripPlanDaoImpl
+  interface TripPlanPlaceDao {
+    +int insertTripPlanPlace(TripPlanPlace)
+    +List<TripPlanPlace> selectTripPlanPlaces(int)
+    +int deleteTripPlanPlacesByPlanId(int)
+  }
+  class TripPlanPlaceDaoImpl
+  class AttractionDao {
+    +List<Attraction> findAll()
+    +List<Attraction> findByRegionAndType(String, String)
+  }
+  class BoardPostDao {
+    +List<BoardPost> findAll()
+    +BoardPost findById(int)
+    +void save(BoardPost)
+    +boolean update(int, String, String, String)
+    +boolean delete(int, String)
+  }
+  class HotplaceDao {
+    +List<Hotplace> findAll()
+    +void save(Hotplace)
+  }
+}
+
+package "Service" {
+  class UserService {
+    -UserDao userDao
+    +boolean signup(User)
+    +Optional<User> login(String, String)
+    +Optional<User> findByEmail(String)
+    +Optional<User> findByUsername(String)
+    +User getUserByUsername(String)
+    +boolean updateUser(User, String, String, String, String)
+    +List<User> getAllUsers()
+    +boolean deleteUser(String)
+    +void updatePassword(long, String)
+  }
+  interface TripPlanService {
+    +int createTripPlan(TripPlan, List<TripPlanPlace>)
+    +TripPlan getTripPlan(int)
+    +List<TripPlan> getTripPlansByUser(int)
+    +int deleteTripPlan(int)
+  }
+  class TripPlanServiceImpl
+  class BoardService {
+    -BoardPostDao repo
+    +List<BoardPost> getAllPosts()
+    +BoardPost getPost(int)
+    +void addPost(int, String, String, String)
+    +boolean updatePost(int, String, String, String)
+    +boolean deletePost(int, String)
+  }
+  class HotplaceService {
+    -HotplaceDao repo
+    +List<Hotplace> getAllHotplaces()
+    +boolean addHotplace(long, String, String, String, String)
+  }
+  interface AttractionService {
+    +List<Attraction> getAttractionsByRegionAndType(String, String)
+  }
+  class AttractionServiceImpl
+  class TourApiService {
+    -AttractionDao attractionDao
+    +List<Attraction> searchAttractionsWithKMP(String)
+    +Map<String,Object> findOptimalTourRoute(String, List<String>)
+  }
+}
+
+package "Web" {
+  class TripPlanServlet
+  class BoardServlet
+  class HotplaceServlet
+  class LoginServlet
+  class SignupServlet
+  class ProfileServlet
+  class FindPwServlet
+  class AuthServlet
+  class AttractionServlet
+  class TourApiServlet
+  class SearchServlet
+}
+
+package "Util" {
+  class DBUtil {
+    +static Connection getConnection()
+    +static void close(AutoCloseable...)
+  }
+}
+
+TripPlan "1" o-- "*" TripPlanPlace
+BoardPost "*" --> "1" User : userId
+Hotplace "*" --> "1" User : userId
+
+TripPlanDaoImpl ..|> TripPlanDao
+TripPlanPlaceDaoImpl ..|> TripPlanPlaceDao
+TripPlanServiceImpl ..|> TripPlanService
+AttractionServiceImpl ..|> AttractionService
+
+UserService --> UserDao
+UserService --> User
+TripPlanServiceImpl --> TripPlanDao
+TripPlanServiceImpl --> TripPlanPlaceDao
+TripPlanServiceImpl --> TripPlan
+TripPlanServiceImpl --> TripPlanPlace
+BoardService --> BoardPostDao
+BoardService --> BoardPost
+HotplaceService --> HotplaceDao
+HotplaceService --> Hotplace
+AttractionServiceImpl --> AttractionDao
+TourApiService --> AttractionDao
+TourApiService --> Attraction
+
+TripPlanDaoImpl --> DBUtil
+TripPlanPlaceDaoImpl --> DBUtil
+UserDao --> DBUtil
+BoardPostDao --> DBUtil
+HotplaceDao --> DBUtil
+AttractionDao --> DBUtil
+
+TripPlanServlet --> TripPlanService
+TripPlanServlet --> AttractionService
+BoardServlet --> BoardService
+HotplaceServlet --> HotplaceService
+LoginServlet --> UserService
+SignupServlet --> UserService
+ProfileServlet --> UserService
+FindPwServlet --> UserService
+AuthServlet --> UserService
+AttractionServlet --> TourApiService
+TourApiServlet --> TourApiService
+SearchServlet --> AttractionDao
+@enduml
