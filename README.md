@@ -2,9 +2,14 @@
 
 이 프로젝트는 **사용자가 회원가입 및 로그인하여 직접 전국 관광지를 검색하고, 나만의 여행 계획을 세우며, 핫플레이스와 여행 정보를 공유**할 수 있는 웹 애플리케이션입니다.
 
+## 김지원의 기여
+
+- 관광지 검색, 여행 일정, 게시판을 처리하는 Servlet·JSP 소스를 공개 저장소에 정리했습니다. 일정 요청을 받는 컨트롤러에서 서비스와 DAO까지 이어지는 구조를 확인할 수 있습니다. [일정 요청 처리](https://github.com/xixvivji/trip/blob/4ec901625ecf09f3829bb5ac0789a32cf451f0b9/src/main/java/com/ssafy/controller/TripPlanServlet.java)
+- 관광지 검색부터 여행 경로 저장까지 실행 화면을 캡처해 기능별로 정리했습니다. 클래스와 유스케이스 다이어그램도 함께 올렸습니다. [실행 화면 등록 기록](https://github.com/xixvivji/trip/commit/20d62d5af1a20148d9a72fb8c8e4d19bd7695d40)
+
+![전국 여행 플래너의 메인 화면](<images/메인화면.png>)
 
 ---
-
 
 ## ✨ 구현 기능
 
